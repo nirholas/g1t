@@ -1,26 +1,35 @@
 # Getting started with g1t
 
-record your commits
+g1t is a tiny zero-dependency CLI that lists the recent commits of a git repository as text or JSON.
 
 ## Install
+
+Requires Node.js 18 or newer and `git` on your PATH.
 
 ```bash
 npm install -g g1t
 ```
 
-## Verify the install
+## First run
 
-Clone the repository and run its checks to confirm everything works on your machine:
+```bash
+cd path/to/any/git/repository
+g1t log -n 5
+```
+
+Each line is `<short hash> <date> <author>  <subject>`, newest first.
+
+## Verify a clone
 
 ```bash
 git clone https://github.com/nirholas/g1t.git
 cd g1t
+npm test
+node index.js log -n 3
 ```
-
-
 
 ## Next steps
 
-- [Examples](./examples.md) shows runnable snippets.
+- [Examples](./examples.md) shows runnable recipes.
 - The [README](https://github.com/nirholas/g1t#readme) is the complete reference.
 - Found a problem? [Open an issue](https://github.com/nirholas/g1t/issues).

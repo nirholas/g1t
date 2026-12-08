@@ -5,9 +5,11 @@
 <!-- /three.ws:badges -->
 
 
-A minimal CLI for recording your commits. Early-stage project — the current release prints a banner and reserves the `g1t` command name.
+g1t is a tiny zero-dependency Node.js CLI that lists the recent commits of a git repository (short hash, date, author, subject) as readable text or JSON.
 
 ## Install
+
+Requires Node.js 18 or newer and `git` on your PATH.
 
 ```bash
 npm install -g g1t
@@ -18,18 +20,58 @@ Or run from a clone:
 ```bash
 git clone https://github.com/nirholas/g1t.git
 cd g1t
-node index.js
+node index.js log
+```
+
+## Quickstart
+
+Run it inside any git repository:
+
+```bash
+g1t log -n 3
+```
+
+```text
+f279ea0 2026-11-10 nich  docs(readme): add the nirholas attribution footer
+...
 ```
 
 ## Usage
 
+```text
+g1t                      print the banner
+g1t log [options]        list recent commits of the current repository
+g1t --help | -h          show help
+g1t --version | -v       show the version
+
+Options for "log":
+  -n, --count <number>   how many commits to show (default 10)
+  -C <dir>               run in <dir> instead of the current directory
+  --json                 print the commits as a JSON array
+```
+
+Machine-readable output, one object per commit with `hash`, `short`, `author`, `date` (ISO 8601) and `subject`:
+
 ```bash
-g1t
+g1t log -n 1 --json
+```
+
+Errors (not a repository, bad `-n` value, unknown command) go to stderr with exit code 1. A repository with no commits prints a hint, or `[]` with `--json`.
+
+## Examples
+
+- [examples/commit-stats.js](examples/commit-stats.js) uses g1t as a library to count commits per author: `node examples/commit-stats.js /path/to/repo 200`
+- [docs/examples.md](docs/examples.md) has copy-paste recipes, including piping `--json` into `jq`.
+
+## Development
+
+```bash
+npm test    # node:test suite, runs the real CLI against throwaway git repositories
 ```
 
 ## License
 
-All rights reserved — see [LICENSE](LICENSE).
+All rights reserved, see [LICENSE](LICENSE).
 
 ## Documentation
 
