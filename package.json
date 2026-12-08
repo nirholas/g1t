@@ -1,18 +1,24 @@
 {
   "name": "g1t",
-  "version": "0.0.1",
-  "description": "record your commits",
+  "version": "0.1.0",
+  "description": "Tiny zero-dependency CLI that lists recent git commits (hash, date, author, subject) as text or JSON",
   "main": "index.js",
   "bin": {
     "g1t": "./index.js"
   },
   "files": [
     "index.js",
+    "lib.js",
+    "examples",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "llms.txt"
   ],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
   "engines": {
-    "node": ">=14"
+    "node": ">=18"
   },
   "repository": {
     "type": "git",
@@ -24,9 +30,13 @@
   },
   "keywords": [
     "git",
-    "emoji",
     "commits",
-    "cli"
+    "commit-log",
+    "git-log",
+    "cli",
+    "json",
+    "zero-dependency",
+    "nodejs"
   ],
   "author": "nirholas",
   "license": "SEE LICENSE IN LICENSE"
