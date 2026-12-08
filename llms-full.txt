@@ -1,13 +1,40 @@
 # g1t
 
-> A minimal CLI for recording your commits.
+> A tiny zero-dependency Node.js CLI that lists the recent commits of a git repository (short hash, date, author, subject) as text or JSON.
 
 ## Overview
 
-g1t is a single-file Node.js CLI by nirholas, published to npm as `g1t`. It has no
-dependencies and no build step: the whole program is `index.js`, exposed as the `g1t`
-bin. The current release (0.0.1) is a stub that prints a banner and reserves the
-command name.
+g1t is a Node.js CLI by nirholas, published to npm as `g1t`. It has no dependencies and no
+build step. It shells out to `git log` and formats the result.
+
+- `index.js`: the `g1t` bin entry point. Prints errors to stderr and sets exit code 1.
+- `lib.js`: `readCommits(dir, limit)`, `parseLog`, `formatCommit`, `parseLogArgs`, `run`.
+- `test/g1t.test.js`: `node:test` suite that runs the real CLI against throwaway git repositories.
+- `examples/commit-stats.js`: counts commits per author using `readCommits`.
+
+## Usage
+
+```
+g1t                      print the banner
+g1t log [options]        list recent commits of the current repository
+g1t --help | -h          show help
+g1t --version | -v       show the version
+
+Options for "log":
+  -n, --count <number>   how many commits to show (default 10)
+  -C <dir>               run in <dir> instead of the current directory
+  --json                 print the commits as a JSON array
+```
+
+Text output is one line per commit: `<short hash> <YYYY-MM-DD> <author>  <subject>`, newest first.
+JSON output is an array of `{ hash, short, author, date, subject }` with `date` in ISO 8601.
+
+Exit codes: 0 on success (including a repository with no commits), 1 on any error (not a
+repository, git missing, bad option, unknown command).
+
+## Requirements
+
+Node.js 18 or newer and `git` on PATH.
 
 ## Repository
 

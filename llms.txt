@@ -1,9 +1,22 @@
 # g1t
 
-> A minimal CLI for recording your commits.
+> A tiny zero-dependency Node.js CLI that lists the recent commits of a git repository (short hash, date, author, subject) as text or JSON.
 
-## Links
+## Docs
 
-- Repository: https://github.com/nirholas/g1t
-- Author: https://github.com/nirholas
-- Full documentation: https://raw.githubusercontent.com/nirholas/g1t/main/llms-full.txt
+- [README](https://github.com/nirholas/g1t/blob/main/README.md): install, quickstart and usage
+- [Getting started](https://github.com/nirholas/g1t/blob/main/docs/getting-started.md): first run and verifying a clone
+- [Examples](https://github.com/nirholas/g1t/blob/main/docs/examples.md): CLI recipes and library use
+- [Full context for LLMs](https://raw.githubusercontent.com/nirholas/g1t/main/llms-full.txt)
+
+## Code
+
+- [lib.js](https://github.com/nirholas/g1t/blob/main/lib.js): git log parsing, formatting and the command dispatcher
+- [index.js](https://github.com/nirholas/g1t/blob/main/index.js): the `g1t` bin entry point
+- [examples/commit-stats.js](https://github.com/nirholas/g1t/blob/main/examples/commit-stats.js): runnable library example
+- [test/g1t.test.js](https://github.com/nirholas/g1t/blob/main/test/g1t.test.js): tests against real temporary repositories
+
+## Optional
+
+- [Changelog](https://github.com/nirholas/g1t/blob/main/CHANGELOG.md)
+- [Author](https://github.com/nirholas)

@@ -1,7 +1,7 @@
 # g1t
 
-> A minimal CLI for recording your commits. Early stage: the current release
-> prints a banner and reserves the `g1t` command name. Single file, no dependencies.
+> A tiny zero-dependency Node.js CLI that lists recent git commits as text or JSON.
+> `index.js` is the bin entry, `lib.js` holds the logic. Verify with `npm test`.
 
 ### Terminal Management
 

@@ -2,8 +2,8 @@
     "schema_version": "v1",
     "name_for_human": "g1t",
     "name_for_model": "g1t",
-    "description_for_human": "g1t",
-    "description_for_model": "g1t",
+    "description_for_human": "CLI that lists recent git commits as text or JSON",
+    "description_for_model": "Command line tool (npm package g1t). Run `g1t log [-n N] [-C dir] [--json]` to list recent commits of a git repository.",
     "auth": {
         "type": "none"
     },

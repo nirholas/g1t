@@ -1,7 +1,7 @@
 {
     "name": "g1t",
-    "description": "A minimal CLI for recording your commits.",
-    "version": "0.0.1",
+    "description": "A tiny zero-dependency Node.js CLI that lists recent git commits as text or JSON.",
+    "version": "0.1.0",
     "publisher": "nirholas",
     "repository": "https://github.com/nirholas/g1t",
     "language": "JavaScript",

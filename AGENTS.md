@@ -4,11 +4,11 @@
 
 ## Project Overview
 
-g1t is a single-file Node.js CLI with no dependencies. The whole program is `index.js`,
-exposed as the `g1t` bin in package.json. There is no build step and no test suite: to
-verify a change, run `node index.js` and check the output.
-
-The current release is a stub that prints a banner and reserves the command name.
+g1t is a Node.js CLI with no dependencies that lists recent git commits as text or JSON.
+`index.js` is the `g1t` bin entry, `lib.js` holds the logic (`readCommits`, `parseLog`,
+`formatCommit`, `run`). There is no build step. Verify a change with `npm test` (a
+`node:test` suite that runs the real CLI against temporary git repositories) and
+`node index.js log -n 3`. Node.js 18 or newer is required.
 
 ### Terminal Management
 
