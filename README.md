@@ -1,18 +1,15 @@
 # g1t
 
-<!-- three.ws:badges -->
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/g1t?style=flat&logo=github)](https://github.com/nirholas/g1t/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/g1t?style=flat)](https://github.com/nirholas/g1t/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/g1t/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/g1t/blob/HEAD/AGENTS.md)
-<!-- /three.ws:badges -->
-
-
 g1t is a tiny zero-dependency Node.js CLI that lists the recent commits of a git repository (short hash, date, author, subject) as readable text or JSON.
 
 ## Install
 
-Requires Node.js 18 or newer and `git` on your PATH.
+Requires `git` on your PATH and Node.js 22.20 or newer, or 24.5 or newer (the `engines` range in `package.json`).
+
+The `log` command is not on the npm registry yet: `npm install g1t` currently installs 0.0.3, which only prints a banner. Install the current code from GitHub:
 
 ```bash
-npm install -g g1t
+npm install -g github:nirholas/g1t
 ```
 
 Or run from a clone:
@@ -32,9 +29,12 @@ g1t log -n 3
 ```
 
 ```text
-f279ea0 2026-11-10 nich  docs(readme): add the nirholas attribution footer
-...
+d1eebd9 2026-12-10 nirholas  docs(security): map this repository's TLS, keys and signatures to the post-quantum standards
+c9470af 2026-12-10 nirholas  build(runtime): require Node releases that negotiate post-quantum TLS
+909f126 2026-12-08 nirholas  docs(ai): describe g1t log accurately in llms.txt, llms-full.txt, agent guides and plugin metadata so AI tools stop reporting a stub
 ```
+
+Each line is `<short hash> <date> <author>  <subject>`, newest first.
 
 ## Usage
 
@@ -80,32 +80,44 @@ Full documentation site: **https://nirholas.github.io/g1t/**
 - [Getting started](docs/getting-started.md) covers install and first run.
 - [Examples](docs/examples.md) has copy-paste snippets.
 
-## Star History
+## FAQ
 
-[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/g1t&type=Date)](https://www.star-history.com/#nirholas/g1t&Date)
+### What does g1t do?
 
-<!-- three.ws:growth -->
-## Support the project
+It runs `git log` for you and prints the most recent commits of a repository as one line each (short hash, date, author, subject), or as a JSON array with `--json`. It has no dependencies and no build step.
 
-If g1t saves you time, **[star it on GitHub](https://github.com/nirholas/g1t)**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click.
+### How do I install it?
 
-Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=g1t%3A%20Minimal%20command-line%20tool%20for%20recording%20your%20git%20commits%2C%20installed%20as%20the%20g1t%20command&url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fg1t) · [Share on Bluesky](https://bsky.app/intent/compose?text=g1t%3A%20Minimal%20command-line%20tool%20for%20recording%20your%20git%20commits%2C%20installed%20as%20the%20g1t%20command%20https%3A%2F%2Fgithub.com%2Fnirholas%2Fg1t) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fg1t) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2Fg1t&t=g1t%3A%20Minimal%20command-line%20tool%20for%20recording%20your%20git%20commits%2C%20installed%20as%20the%20g1t%20command) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fg1t&title=g1t%3A%20Minimal%20command-line%20tool%20for%20recording%20your%20git%20commits%2C%20installed%20as%20the%20g1t%20command)
+`npm install -g github:nirholas/g1t`, or clone the repository and run `node index.js log`. The npm registry only has 0.0.3, which prints a banner and nothing else.
 
-## Built for AI agents too
+### Which Node.js version does it need?
 
-Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt), [llms-full.txt](./llms-full.txt). Point an agent at `https://github.com/nirholas/g1t` and it has the context it needs.
+`package.json` declares `^22.20.0 || >=24.5.0`. It also needs `git` on your PATH.
+
+### How do I get machine-readable output?
+
+`g1t log --json` prints an array of `{ hash, short, author, date, subject }` objects, with `date` in ISO 8601. Pipe it to `jq`, as shown in [docs/examples.md](docs/examples.md).
+
+### Can it read a repository in another directory?
+
+Yes: `g1t log -C <dir>`. Without `-C` it uses the current directory.
+
+### Does it change my repository?
+
+No. It only runs `git log`. If the directory is not a repository, or `git` is missing, it prints a message to stderr and exits with code 1. A repository with no commits prints a hint, or `[]` with `--json`.
+
+### Can I use it as a library?
+
+Yes, from a clone: `require('./lib.js')` exports `readCommits(dir, limit)`, `parseLog` and `formatCommit`. See [examples/commit-stats.js](examples/commit-stats.js).
+
+### What is the license?
+
+All rights reserved. See [LICENSE](LICENSE).
 
 ## More from the same author
 
-- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme): the full catalog, grouped by topic
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
 - [three.ws](https://three.ws): the platform for 3D AI agents with Solana wallets, a skill marketplace and x402 payments
-- Questions or ideas: [open an issue](https://github.com/nirholas/g1t/issues) or [start a discussion](https://github.com/nirholas/g1t/discussions)
-
-## Contributors
-
-[![Contributors](https://contrib.rocks/image?repo=nirholas/g1t)](https://github.com/nirholas/g1t/graphs/contributors)
-
-<!-- /three.ws:growth -->
 
 <!-- nirholas:watermark -->
 

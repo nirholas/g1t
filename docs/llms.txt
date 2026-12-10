@@ -1,0 +1,9 @@
+# g1t
+
+> A zero-dependency Node.js CLI that lists the recent commits of a git repository (short hash, date, author, subject) as text or JSON.
+
+- [Documentation site](https://nirholas.github.io/g1t/)
+- [README](https://github.com/nirholas/g1t/blob/main/README.md): install, usage, FAQ
+- [Getting started](https://github.com/nirholas/g1t/blob/main/docs/getting-started.md)
+- [Examples](https://github.com/nirholas/g1t/blob/main/docs/examples.md)
+- [Source](https://github.com/nirholas/g1t)

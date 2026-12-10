@@ -2,15 +2,16 @@ cff-version: 1.2.0
 message: "If you use g1t, please cite it as below."
 type: software
 title: "g1t"
-abstract: "A minimal CLI for recording your commits."
+abstract: "A zero-dependency Node.js CLI that lists recent git commits as text or JSON."
 authors:
   - alias: nirholas
     name: nirholas
 repository-code: "https://github.com/nirholas/g1t"
 url: "https://github.com/nirholas/g1t"
-license: MIT
-version: "0.0.1"
-date-released: "2026-02-11"
+license: LicenseRef-Proprietary
+version: "0.1.0"
+date-released: "2026-12-08"
 keywords:
-  - open-source
-  - nirholas
+  - git
+  - commit-log
+  - cli

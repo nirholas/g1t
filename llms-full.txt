@@ -4,7 +4,7 @@
 
 ## Overview
 
-g1t is a Node.js CLI by nirholas, published to npm as `g1t`. It has no dependencies and no
+g1t is a Node.js CLI by nirholas. The npm registry still serves 0.0.3 (banner only); install the current code with `npm install -g github:nirholas/g1t`. It has no dependencies and no
 build step. It shells out to `git log` and formats the result.
 
 - `index.js`: the `g1t` bin entry point. Prints errors to stderr and sets exit code 1.
@@ -34,7 +34,7 @@ repository, git missing, bad option, unknown command).
 
 ## Requirements
 
-Node.js 18 or newer and `git` on PATH.
+Node.js `^22.20.0 || >=24.5.0` (the engines range) and `git` on PATH.
 
 ## Repository
 

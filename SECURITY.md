@@ -2,16 +2,17 @@
 
 ## Overview
 
-g1t is a single-file Node.js CLI with no dependencies. The current release prints a
-banner and does not read, write, or execute anything, so its attack surface is limited
-to the package metadata itself.
+g1t is a Node.js CLI with no dependencies (`index.js` and `lib.js`). It runs the local
+`git` binary (`git log`) with an argument array, never through a shell, and prints the
+result. It writes nothing. Its attack surface is the directory you point it at (`-C`) and
+the output of `git log` for that repository.
 
 ## Reporting a Vulnerability
 
 If you discover a security issue, please report it responsibly:
 
 1. **Do NOT** open a public issue
-2. Email the maintainer or open a private security advisory on GitHub
+2. Use GitHub private vulnerability reporting: https://github.com/nirholas/g1t/security/advisories/new
 3. Include steps to reproduce the vulnerability
 4. Allow reasonable time for a fix before disclosure
 

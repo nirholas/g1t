@@ -6,8 +6,11 @@
     "repository": "https://github.com/nirholas/g1t",
     "language": "JavaScript",
     "topics": [
-        "nirholas",
-        "open-source",
-        "g1t"
+        "cli",
+        "commits",
+        "developer-tools",
+        "git",
+        "nodejs",
+        "npm"
     ]
 }

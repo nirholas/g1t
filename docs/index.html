@@ -1,11 +1,22 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>g1t documentation</title>
-<meta name="description" content="Tiny zero-dependency CLI that lists recent git commits as text or JSON">
-<meta property="og:title" content="g1t documentation">
-<meta property="og:description" content="Tiny zero-dependency CLI that lists recent git commits as text or JSON">
+<title>g1t: list recent git commits as text or JSON from the command line</title>
+<meta name="description" content="g1t is a zero-dependency Node.js command-line tool that lists the recent commits of a git repository (short hash, date, author, subject) as readable text or JSON.">
+<link rel="canonical" href="https://nirholas.github.io/g1t/">
+<meta property="og:site_name" content="g1t">
+<meta property="og:title" content="g1t: list recent git commits as text or JSON">
+<meta property="og:description" content="g1t is a zero-dependency Node.js command-line tool that lists the recent commits of a git repository (short hash, date, author, subject) as readable text or JSON.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nirholas.github.io/g1t/">
+<meta property="og:image" content="https://nirholas.github.io/g1t/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="g1t: list recent git commits as text or JSON">
+<meta name="twitter:description" content="g1t is a zero-dependency Node.js command-line tool that lists the recent commits of a git repository (short hash, date, author, subject) as readable text or JSON.">
+<meta name="twitter:image" content="https://nirholas.github.io/g1t/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"g1t","description":"g1t is a zero-dependency Node.js command-line tool that lists the recent commits of a git repository (short hash, date, author, subject) as readable text or JSON.","url":"https://nirholas.github.io/g1t/","codeRepository":"https://github.com/nirholas/g1t","programmingLanguage":"JavaScript","runtimePlatform":"Node.js","author":{"@type":"Person","name":"nirholas","url":"https://github.com/nirholas"},"version":"0.1.0"}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128230;</text></svg>">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -62,7 +73,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
   <a class="brand" href="./index.html">g1t <span>docs</span></a>
   <nav class="top">
     <a href="#start">Get started</a><a href="#examples">Examples</a>
-    <a href="./getting-started.md">Guide</a>
+    <a href="https://github.com/nirholas/g1t/blob/main/docs/getting-started.md">Guide</a>
     <a href="https://github.com/nirholas/g1t">GitHub</a>
   </nav>
 </div></header>
@@ -70,47 +81,54 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 <section class="hero" style="border:0">
   <span class="eyebrow">nirholas / g1t</span>
   <h1>g1t</h1>
-  <p class="lede">Tiny zero-dependency CLI that lists recent git commits as text or JSON</p>
-  <div class="badges"><span class="badge">v0.0.1</span><span class="badge">SEE LICENSE IN LICENSE</span></div>
+  <p class="lede">g1t is a zero-dependency Node.js command-line tool that lists the recent commits of a git repository (short hash, date, author, subject) as readable text or JSON.</p>
+  <div class="badges"><span class="badge">v0.1.0</span><span class="badge">All rights reserved</span></div>
   <div class="cta">
     <a class="btn" href="#start">Get started</a>
     <a class="btn ghost" href="https://github.com/nirholas/g1t">View source</a>
   </div>
-  <div class="install"><code>npm install -g g1t</code><button class="copy" type="button">Copy</button></div>
+  <div class="install"><code>npm install -g github:nirholas/g1t</code><button class="copy" type="button">Copy</button></div>
 </section>
 
-<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>Usage</h3><p>See the <a href="https://github.com/nirholas/g1t#readme">full documentation</a> for details.</p></div></div></section>
+<section id="features"><h2 class="sec">What it does</h2><p class="sub">Everything the CLI supports, from its <code>--help</code>.</p><div class="grid">
+<div class="card"><h3>g1t log</h3><p>Lists the most recent commits of the current repository, newest first: short hash, date, author, subject.</p></div>
+<div class="card"><h3>-n, --count</h3><p>How many commits to show. The default is 10.</p></div>
+<div class="card"><h3>-C &lt;dir&gt;</h3><p>Read a repository in another directory instead of the current one.</p></div>
+<div class="card"><h3>--json</h3><p>Print an array of objects with <code>hash</code>, <code>short</code>, <code>author</code>, <code>date</code> (ISO 8601) and <code>subject</code>.</p></div>
+</div></section>
 
 <section id="start">
   <h2 class="sec">Get started</h2>
-  <p class="sub">Install it, then run your first command.</p>
-  <pre><code>npm install -g g1t</code></pre>
-  
-  <p><a href="./getting-started.md">Read the full getting started guide</a></p>
+  <p class="sub">Needs Node.js 22.20 or 24.5 and newer (the <code>engines</code> range in package.json) and <code>git</code> on your PATH. The npm registry still serves 0.0.3, which only prints a banner, so install from GitHub.</p>
+  <pre><code>npm install -g github:nirholas/g1t
+cd path/to/any/git/repository
+g1t log -n 5</code></pre>
+  <p>Each line is <code>&lt;short hash&gt; &lt;date&gt; &lt;author&gt;  &lt;subject&gt;</code>. Errors print to stderr and exit with code 1.</p>
+  <p><a href="https://github.com/nirholas/g1t/blob/main/docs/getting-started.md">Read the getting started guide</a></p>
 </section>
 
 <section id="examples">
   <h2 class="sec">Examples</h2>
-  <p class="sub">Taken directly from this repository's documentation.</p>
-  <pre><code>npm install -g g1t</code></pre><pre><code>git clone https://github.com/nirholas/g1t.git
-cd g1t
-node index.js</code></pre><pre><code>g1t</code></pre>
-  <p><a href="./examples.md">More examples</a></p>
+  <p class="sub">Each one runs against a real git repository.</p>
+  <pre><code>g1t log -C ~/code/some-project -n 3</code></pre>
+  <pre><code>g1t log -n 20 --json | jq -r '.[] | .subject'</code></pre>
+  <pre><code>node examples/commit-stats.js /path/to/repo 200   # commits per author, using lib.js</code></pre>
+  <p><a href="https://github.com/nirholas/g1t/blob/main/docs/examples.md">More examples</a></p>
 </section>
 
 <section id="more">
   <h2 class="sec">Reference</h2>
   <div class="grid">
     <a class="card" href="https://github.com/nirholas/g1t#readme"><h3>Full README</h3><p>Complete reference documentation.</p></a>
-    <a class="card" href="./getting-started.md"><h3>Getting started</h3><p>Install, configure, and run.</p></a>
-    <a class="card" href="./examples.md"><h3>Examples</h3><p>Copy-paste snippets that work.</p></a>
+    <a class="card" href="https://github.com/nirholas/g1t/blob/main/docs/getting-started.md"><h3>Getting started</h3><p>Install and first run.</p></a>
+    <a class="card" href="https://github.com/nirholas/g1t/blob/main/docs/examples.md"><h3>Examples</h3><p>Copy-paste recipes.</p></a>
     <a class="card" href="https://github.com/nirholas/g1t/issues"><h3>Issues</h3><p>Report a bug or request a feature.</p></a>
   </div>
 </section>
 </div>
 <footer class="site"><div class="wrap">
   <a href="https://github.com/nirholas/g1t">github.com/nirholas/g1t</a>
-  &middot; Documentation generated from this repository's own README and manifest.
+  &middot; Source and docs live in this repository.
 </div></footer>
 <script>
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{

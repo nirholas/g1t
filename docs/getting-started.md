@@ -4,10 +4,12 @@ g1t is a tiny zero-dependency CLI that lists the recent commits of a git reposit
 
 ## Install
 
-Requires Node.js 18 or newer and `git` on your PATH.
+Requires `git` on your PATH and Node.js 22.20 or newer, or 24.5 or newer (the `engines` range in `package.json`).
+
+The npm registry still serves 0.0.3, which only prints a banner. Install the current code from GitHub:
 
 ```bash
-npm install -g g1t
+npm install -g github:nirholas/g1t
 ```
 
 ## First run
